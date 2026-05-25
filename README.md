@@ -1,6 +1,7 @@
 # MetaGS-4
 
 MetaGS-4 is a lightweight implementation of the leave-one-dataset shot0 fusion used in the MetaGS-4 delivery package.
+It also ships a single-trait, PLINK-first entry point for `rice529-Yield`.
 
 The four branches are:
 
@@ -35,6 +36,20 @@ This writes:
 - `results/example_yield/metags4_fused_predictions.csv`
 - `results/example_yield/metags4_metrics.csv`
 
+## Run `rice529-Yield` From PLINK
+
+The new entry point starts from a PLINK prefix and a phenotype CSV:
+
+```bash
+python3 scripts/run_rice529_yield_from_plink.py \
+  --plink-prefix /path/to/rice529 \
+  --phenotype /path/to/rice529_yield.csv \
+  --target-meta data/example/rice529_yield_metafeatures.csv \
+  --trainer-backend mock
+```
+
+Use `--trainer-backend real` to delegate branch training to the existing `four_fm_cli` pipeline. In that mode, pass `--four-fm-cli-root /path/to/four_fm_cli`, plus optional `--cnn-device` and `--tabpfn-device`.
+
 ## Use Your Own Trait
 
 Prepare two CSV files:
@@ -62,4 +77,3 @@ The bundled rice529 example uses `Yield`, because in the completed rice529 outer
 - MetaGS-4 shot0 Pearson: `0.5121807199`
 - Best baseline Pearson: `0.4838691039`
 - Relative improvement: about `5.85%`
-

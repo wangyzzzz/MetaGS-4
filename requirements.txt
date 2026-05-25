@@ -1,1 +1,2 @@
-# MetaGS-4 example code uses only the Python standard library.
+# Mock example code uses only the Python standard library.
+# Real backend integration relies on the existing four_fm_cli environment.
