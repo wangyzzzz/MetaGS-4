@@ -69,11 +69,3 @@ python3 scripts/run_metags4_example.py \
 ```
 
 `--target-dataset` must match the dataset label you want to leave out from the reference panel. For the bundled rice529 example, the target dataset is `rice529`, which is not part of the 83-trait reference panel, so no 83-trait reference rows are removed by that name.
-
-## Example Trait Choice
-
-The bundled rice529 example uses `Yield`, because in the completed rice529 outer-test summary it had the largest MetaGS-4 shot0 relative improvement over the best of `GBLUP`, `BayesA`, `BayesB`, and `BayesLasso` among rice529 traits:
-
-- MetaGS-4 shot0 Pearson: `0.5121807199`
-- Best baseline Pearson: `0.4838691039`
-- Relative improvement: about `5.85%`
